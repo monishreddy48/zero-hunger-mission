@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zero Hunger Mission</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="split">
+    <!-- LEFT HERO (illustration, headline) -->
+    <aside class="hero">
+      <div class="hero-inner">
+        <svg viewBox="0 0 800 600" class="hero-svg" aria-hidden>
+          <defs>
+            <linearGradient id="hgrad" x1="0" x2="1">
+              <stop offset="0" stop-color="#fff2cc"/>
+              <stop offset="1" stop-color="#eaffea"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" rx="24" fill="url(#hgrad)"></rect>
+          <g transform="translate(60,80)" fill-opacity="0.98">
+            <circle cx="240" cy="180" r="88" fill="#ffe6b3"/>
+            <path d="M160 260 q120 -120 240 0" fill="#fff2e6" stroke="#ffd59a" stroke-width="6"/>
+            <g transform="translate(160,60)">
+              <circle cx="60" cy="30" r="30" fill="#4caf50"/>
+              <circle cx="160" cy="30" r="30" fill="#ffb74d"/>
+              <rect x="30" y="80" width="180" height="18" rx="9" fill="#fff"/>
+            </g>
+          </g>
+        </svg>
+
+        <h1>Zero Hunger Mission</h1>
+        <p class="hero-sub">Bring surplus food to those who need it. Donate — Verify — Deliver.</p>
+        <div class="hero-cta">
+          <button class="ghost" id="ctaExplore">Get Started</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT APP -->
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <svg class="logo" viewBox="0 0 96 96"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ffb74d"/><stop offset="1" stop-color="#4caf50"/></linearGradient></defs><rect rx="16" width="96" height="96" fill="url(#g)"/><g transform="translate(16,18)" fill="#fff"><path d="M24 8c-6 0-10 4-10 10h20c0-6-4-10-10-10z"/><rect x="6" y="28" width="36" height="6" rx="2"/><path d="M20 36c-6 0-10 4-10 10h20c0-6-4-10-10-10z"/></g></svg>
+          <div>
+            <strong>Zero Hunger Mission</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="container">
+        <!-- HOME / ROLE CHOICE -->
+        <section id="home" class="card active animated-panel">
+          <h2>Welcome — Choose your role</h2>
+          <div class="roles">
+            <button id="btnAdmin" class="role admin">Admin</button>
+            <button id="btnDonor" class="role donor">Donor</button>
+            <button id="btnNgo" class="role ngo">NGO</button>
+          </div>
+          <p class="muted small">NGOs must upload an ID during registration for admin verification.</p>
+        </section>
+
+        <!-- Admin Login -->
+        <section id="adminLogin" class="card hidden animated-panel">
+          <h2>Admin Login</h2>
+          <input id="admin_user" placeholder="email (admin)" value="admin@zero.com" />
+          <input id="admin_pass" type="password" placeholder="password" value="admin123" />
+          <div class="actions">
+            <button id="adminLoginBtn" class="btn">Login</button>
+            <button class="btn ghost" data-target="home">Back</button>
+          </div>
+        </section>
+
+        <!-- Donor Auth -->
+        <section id="donorAuth" class="card hidden animated-panel">
+          <h2>Donor — Register or Login</h2>
+          <div class="cols">
+            <div class="col">
+              <h3>Register</h3>
+              <input id="don_reg_name" placeholder="Full name" />
+              <input id="don_reg_email" placeholder="Email" />
+              <input id="don_reg_pass" type="password" placeholder="Password" />
+              <input id="don_reg_address" placeholder="Address / Area / City" />
+              <button id="donRegisterBtn" class="btn">Register & Login</button>
+            </div>
+            <div class="col">
+              <h3>Login</h3>
+              <input id="don_login_email" placeholder="Email" />
+              <input id="don_login_pass" type="password" placeholder="Password" />
+              <button id="donLoginBtn" class="btn">Login</button>
+            </div>
+          </div>
+          <div class="actions"><button class="btn ghost" data-target="home">Back</button></div>
+        </section>
+
+        <!-- NGO Auth -->
+        <section id="ngoAuth" class="card hidden animated-panel">
+          <h2>NGO — Register or Login</h2>
+          <div class="cols">
+            <div class="col">
+              <h3>Register (NGOs must upload ID)</h3>
+              <input id="ngo_reg_name" placeholder="NGO Name" />
+              <input id="ngo_reg_email" placeholder="Email" />
+              <input id="ngo_reg_pass" type="password" placeholder="Password" />
+              <input id="ngo_reg_exp" placeholder="Experience (years)" />
+              <input id="ngo_reg_area" placeholder="Primary Area / City" />
+              <label class="file-label">Upload NGO ID (image / pdf)
+                <input id="ngo_reg_idfile" type="file" accept="image/*,application/pdf" />
+              </label>
+              <button id="ngoRegisterBtn" class="btn">Register (Pending)</button>
+            </div>
+            <div class="col">
+              <h3>Login</h3>
+              <input id="ngo_login_email" placeholder="Email" />
+              <input id="ngo_login_pass" type="password" placeholder="Password" />
+              <button id="ngoLoginBtn" class="btn">Login</button>
+            </div>
+          </div>
+          <div class="actions"><button class="btn ghost" data-target="home">Back</button></div>
+        </section>
+
+        <!-- Donor Dashboard -->
+        <section id="donorDash" class="card hidden animated-panel">
+          <header class="dash">
+            <h2>Donor Dashboard</h2>
+            <div>
+              <span id="donorLabel" class="muted"></span>
+              <button id="donorLogout" class="btn ghost">Logout</button>
+            </div>
+          </header>
+
+          <div class="subcard">
+            <h3>Add Donation</h3>
+            <select id="don_type"><option value="">Select type</option><option>Veg</option><option>Nonveg</option></select>
+            <input id="don_food" placeholder="Food name (e.g., Rice)" />
+            <input id="don_qty" type="number" min="1" placeholder="Quantity (plates)" />
+            <input id="don_address" placeholder="Drop address / area" />
+            <button id="donAddBtn" class="btn">Add Donation</button>
+          </div>
+
+          <div class="subcard">
+            <h3>Your Donations</h3>
+            <ul id="my_donations" class="list"></ul>
+          </div>
+
+          <div class="subcard">
+            <h3>Report / Complaint</h3>
+            <select id="complaint_target_type">
+              <option value="ngo">Report NGO</option>
+              <option value="donor">Report Donor</option>
+            </select>
+            <input id="complaint_target_email" placeholder="Target email (NGO or Donor)" />
+            <textarea id="complaint_text" placeholder="Describe the issue" rows="3"></textarea>
+            <button id="submitComplaintBtn" class="btn">Submit Complaint</button>
+          </div>
+        </section>
+
+        <!-- NGO Dashboard -->
+        <section id="ngoDash" class="card hidden animated-panel">
+          <header class="dash">
+            <h2>NGO Dashboard</h2>
+            <div>
+              <span id="ngoLabel" class="muted"></span>
+              <button id="ngoLogout" class="btn ghost">Logout</button>
+            </div>
+          </header>
+
+          <div id="ngoStatus" class="info muted"></div>
+
+          <div class="subcard">
+            <h3>Available Donations (filtered by your area)</h3>
+            <ul id="available_donations" class="list"></ul>
+          </div>
+
+          <div class="subcard">
+            <h3>Your Requests & Proofs</h3>
+            <ul id="ngo_requests_list" class="list"></ul>
+          </div>
+
+          <div class="subcard">
+            <h3>Report / Complaint</h3>
+            <select id="ngo_complaint_target_type">
+              <option value="donor">Report Donor</option>
+              <option value="ngo">Report NGO</option>
+            </select>
+            <input id="ngo_complaint_target_email" placeholder="Target email" />
+            <textarea id="ngo_complaint_text" placeholder="Describe the issue" rows="3"></textarea>
+            <button id="ngoSubmitComplaintBtn" class="btn">Submit Complaint</button>
+          </div>
+          <div class="card">
+            <h3>Submit Delivery Proof</h3>
+            <input id="proof_request_id" placeholder="Request ID" />
+
+            <select id="proof_medium">
+              <option value="">Select proof type</option>
+              <option value="image">Image</option>
+              <option value="link">Link</option>
+             </select>
+
+            <input id="proof_link" placeholder="Proof link (if link)" />
+            <input id="proof_file" type="file" accept="image/*" />
+
+            <button id="submitProofBtn" class="btn">Submit Proof</button>
+          </div>
+        </section>
+
+        <!-- Admin Dashboard -->
+        <section id="adminDash" class="card hidden animated-panel">
+          <header class="dash">
+            <h2>Admin Panel</h2>
+            <div><button id="adminLogout" class="btn ghost">Logout</button></div>
+          </header>
+
+          <div class="subcard">
+            <h3>Pending NGOs (with uploaded ID)</h3>
+            <ul id="pending_ngos" class="list"></ul>
+          </div>
+
+          <div class="subcard">
+            <h3>Approved NGOs</h3>
+            <ul id="approved_ngos" class="list"></ul>
+          </div>
+
+          <div class="subcard">
+            <h3>All Donations</h3>
+            <ul id="all_donations" class="list"></ul>
+          </div>
+
+          <div class="subcard">
+            <h3>NGO Requests (Approve → NGO uploads proof)</h3>
+            <ul id="ngo_requests" class="list"></ul>
+          </div>
+
+          <div class="subcard">
+            <h3>Complaints</h3>
+            <ul id="complaints" class="list"></ul>
+            <button onclick="blockUser('${c.target_email}')">Block User</button>
+          </div>
+
+          <div class="subcard">
+            <h3>Blocked Users</h3>
+            <ul id="blocked_users" class="list"></ul>
+          </div>
+        </section>
+
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">
+      <small class="muted">Zero Hunger Mission — local demo (data in your browser)</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
